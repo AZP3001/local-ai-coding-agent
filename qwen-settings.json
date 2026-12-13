@@ -3,7 +3,7 @@
     "openai": [
       {
         "id": "mycoder-qwen4",
-        "name": "qwen4 (Qwen4-35B-A3B IQ3_XXS, 320K, GPU)",
+        "name": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS (320K, GPU)",
         "baseUrl": "http://127.0.0.1:8080/v1",
         "description": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS via llama-server ROCm (llama-bin3)",
         "envKey": "OPENAI_API_KEY",
@@ -21,7 +21,7 @@
       },
       {
         "id": "mycoder-qwen4s",
-        "name": "qwen4s (Qwen4-35B-A3B IQ3_XXS, 150K, GPU, room for apps)",
+        "name": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS (150K, GPU, room for apps)",
         "baseUrl": "http://127.0.0.1:8080/v1",
         "description": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS via llama-server ROCm (llama-bin3)",
         "envKey": "OPENAI_API_KEY",
@@ -39,7 +39,7 @@
       },
       {
         "id": "mycoder-q4m",
-        "name": "q4m (Qwen3.8 27B Q4_K_M, 96K, GPU)",
+        "name": "Qwen3.8-27B UD-Q4_K_M (96K, GPU)",
         "baseUrl": "http://127.0.0.1:8080/v1",
         "description": "Qwen3.8 27B UD-Q4_K_M via llama-server ROCm",
         "envKey": "OPENAI_API_KEY",
@@ -57,7 +57,7 @@
       },
       {
         "id": "mycoder-q5",
-        "name": "q5 (Qwen3.8 27B Q5_K_M, 24K, GPU)",
+        "name": "Qwen3.8-27B UD-Q5_K_M (24K, GPU)",
         "baseUrl": "http://127.0.0.1:8080/v1",
         "description": "Qwen3.8 27B UD-Q5_K_M via llama-server ROCm",
         "envKey": "OPENAI_API_KEY",
@@ -75,7 +75,7 @@
       },
       {
         "id": "mycoder-small",
-        "name": "small (Qwen3.6 27B, 96K, GPU)",
+        "name": "Qwen3.6-27B Q4_K_M (96K, GPU)",
         "baseUrl": "http://127.0.0.1:8080/v1",
         "description": "qwen3.6 27B Q4_K_M via llama-server ROCm",
         "envKey": "OPENAI_API_KEY",
@@ -93,7 +93,7 @@
       },
       {
         "id": "mycoder-fast",
-        "name": "medium (Qwen3-Coder-Next, 128K, GPU+CPU)",
+        "name": "Qwen3-Coder-Next UD-IQ4_XS (128K, GPU+CPU)",
         "baseUrl": "http://127.0.0.1:8080/v1",
         "description": "qwen3-coder-next IQ4_XS via llama-server ROCm",
         "envKey": "OPENAI_API_KEY",
