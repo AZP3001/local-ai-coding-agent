@@ -27,7 +27,7 @@ agentcode
 | Command | What it does |
 |---|---|
 | `agentcode` | Start the assistant |
-| `agentcode qwen4` | Start with a model, no menu |
+| `agentcode 1` | Start with model 1 from the list below, no menu (`1` to `6`) |
 | `startcode` / `stopcode` | Load / unload a model in the background |
 | `statuscode` | Which model is loaded |
 | `code` | Cheat sheet |
@@ -40,23 +40,23 @@ agentcode
 
 Tested on a 20 GB AMD graphics card. You only need the ones you want.
 
-| Menu | Model | Remembers | Speed | Best for |
-|---|---|---|---|---|
-| `qwen4` | Qwen4-35B-A3B (3-bit) | 320K tokens | ~78 tok/s | Default: smartest, fastest, huge projects |
-| `qwen4s` | same | 150K tokens | ~78 tok/s | Same, leaves room for browser/Discord |
-| `q5` | Qwen3.8 27B Q5 | 24K | ~30 tok/s | Small, hard problems |
-| `q4m` | Qwen3.8 27B Q4 | 96K | ~50 tok/s | Bigger projects |
-| `small` | Qwen3.6 27B | 96K | ~57 tok/s | Quick answers |
-| `medium` | Qwen3-Coder-Next | 128K | ~44 tok/s | No thinking, big context |
+| Model | Remembers | Speed | Best for |
+|---|---|---|---|
+| Qwen4-35B-A3B GSQ-RCO IQ3_XXS | 320K tokens | ~78 tok/s | Default: smartest, fastest, huge projects |
+| Qwen4-35B-A3B GSQ-RCO IQ3_XXS | 150K tokens | ~78 tok/s | Same model, leaves room for other apps |
+| Qwen3.8-27B UD-Q5_K_M | 24K | ~30 tok/s | Small, hard problems |
+| Qwen3.8-27B UD-Q4_K_M | 96K | ~50 tok/s | Bigger projects |
+| Qwen3.6-27B Q4_K_M | 96K | ~57 tok/s | Quick answers |
+| Qwen3-Coder-Next UD-IQ4_XS | 128K | ~44 tok/s | No thinking, big context (half on CPU) |
 
 **Getting the models:**
-- `qwen4` / `qwen4s`: download the *Qwen4-35B-A3B GSQ-RCO IQ3_XXS* GGUF (2 files) from Hugging Face into `~/mycoder/models/qwen4/`
+- **Qwen4-35B-A3B GSQ-RCO IQ3_XXS**: download the GGUF (2 files) from Hugging Face into `~/mycoder/models/qwen4/`
 - the others with Ollama (it's only used to download them):
   ```bash
-  ollama pull hf.co/unsloth/Qwen3.8-27B-GGUF:UD-Q5_K_M      # q5
-  ollama pull hf.co/unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M      # q4m
-  ollama pull qwen3.6:27b                                    # small
-  ollama pull hf.co/unsloth/Qwen3-Coder-Next-GGUF:UD-IQ4_XS  # medium
+  ollama pull hf.co/unsloth/Qwen3.8-27B-GGUF:UD-Q5_K_M
+  ollama pull hf.co/unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M
+  ollama pull qwen3.6:27b
+  ollama pull hf.co/unsloth/Qwen3-Coder-Next-GGUF:UD-IQ4_XS
   ```
   `serve.sh` opens these files by their checksum. If yours differs, `ollama show --modelfile <name>` shows the
   file path to put in `serve.sh`.
