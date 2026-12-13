@@ -1,0 +1,213 @@
+{
+  "modelProviders": {
+    "openai": [
+      {
+        "id": "mycoder-qwen4",
+        "name": "qwen4 (Qwen4-35B-A3B IQ3_XXS, 320K, GPU)",
+        "baseUrl": "http://127.0.0.1:8080/v1",
+        "description": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS via llama-server ROCm (llama-bin3)",
+        "envKey": "OPENAI_API_KEY",
+        "generationConfig": {
+          "timeout": 1800000,
+          "maxRetries": 1,
+          "contextWindowSize": 327680,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 0.0
+          }
+        }
+      },
+      {
+        "id": "mycoder-qwen4s",
+        "name": "qwen4s (Qwen4-35B-A3B IQ3_XXS, 150K, GPU, room for apps)",
+        "baseUrl": "http://127.0.0.1:8080/v1",
+        "description": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS via llama-server ROCm (llama-bin3)",
+        "envKey": "OPENAI_API_KEY",
+        "generationConfig": {
+          "timeout": 1800000,
+          "maxRetries": 1,
+          "contextWindowSize": 153600,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 0.0
+          }
+        }
+      },
+      {
+        "id": "mycoder-q4m",
+        "name": "q4m (Qwen3.8 27B Q4_K_M, 96K, GPU)",
+        "baseUrl": "http://127.0.0.1:8080/v1",
+        "description": "Qwen3.8 27B UD-Q4_K_M via llama-server ROCm",
+        "envKey": "OPENAI_API_KEY",
+        "generationConfig": {
+          "timeout": 1800000,
+          "maxRetries": 1,
+          "contextWindowSize": 98304,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 0.0
+          }
+        }
+      },
+      {
+        "id": "mycoder-q5",
+        "name": "q5 (Qwen3.8 27B Q5_K_M, 24K, GPU)",
+        "baseUrl": "http://127.0.0.1:8080/v1",
+        "description": "Qwen3.8 27B UD-Q5_K_M via llama-server ROCm",
+        "envKey": "OPENAI_API_KEY",
+        "generationConfig": {
+          "timeout": 1800000,
+          "maxRetries": 1,
+          "contextWindowSize": 24576,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 0.0
+          }
+        }
+      },
+      {
+        "id": "mycoder-small",
+        "name": "small (Qwen3.6 27B, 96K, GPU)",
+        "baseUrl": "http://127.0.0.1:8080/v1",
+        "description": "qwen3.6 27B Q4_K_M via llama-server ROCm",
+        "envKey": "OPENAI_API_KEY",
+        "generationConfig": {
+          "timeout": 1800000,
+          "maxRetries": 1,
+          "contextWindowSize": 98304,
+          "samplingParams": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 0.0
+          }
+        }
+      },
+      {
+        "id": "mycoder-fast",
+        "name": "medium (Qwen3-Coder-Next, 128K, GPU+CPU)",
+        "baseUrl": "http://127.0.0.1:8080/v1",
+        "description": "qwen3-coder-next IQ4_XS via llama-server ROCm",
+        "envKey": "OPENAI_API_KEY",
+        "generationConfig": {
+          "timeout": 1800000,
+          "maxRetries": 1,
+          "contextWindowSize": 131072,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 40
+          }
+        }
+      }
+    ]
+  },
+  "env": {
+    "OPENAI_API_KEY": "ollama"
+  },
+  "security": {
+    "auth": {
+      "selectedType": "openai"
+    }
+  },
+  "model": {
+    "name": "mycoder-qwen4",
+    "reasoningEffort": "high"
+  },
+  "privacy": {
+    "usageStatisticsEnabled": false
+  },
+  "$version": 4,
+  "tools": {
+    "computerUse": {
+      "enabled": false
+    },
+    "exclude": [
+      "agent",
+      "cron_create",
+      "cron_delete",
+      "cron_list",
+      "loop_wakeup",
+      "enter_worktree",
+      "exit_worktree",
+      "create_sub_session",
+      "send_message",
+      "list_agents",
+      "task_stop",
+      "get_goal",
+      "update_goal",
+      "record_artifact",
+      "zoom_image",
+      "read_mcp_resource",
+      "skill",
+      "tool_search",
+      "todo_write"
+    ],
+    "truncateToolOutputThreshold": 12000,
+    "truncateToolOutputLines": 400
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "__HOME__/mycoder/agent-exit-hook.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "autoModeAcknowledged": true,
+    "showResponseTokensPerSecond": true,
+    "statusLine": {
+      "type": "command",
+      "command": "__HOME__/mycoder/agent-statusline.sh",
+      "hideContextIndicator": true
+    },
+    "accessibility": {
+      "enableLoadingPhrases": true
+    },
+    "theme": "Claude",
+    "hideTips": true,
+    "customThemes": {
+      "Claude": {
+        "name": "Claude",
+        "type": "custom",
+        "Background": "",
+        "Foreground": "#FFFFFF",
+        "LightBlue": "#B1B9F9",
+        "AccentBlue": "#B1B9F9",
+        "AccentCyan": "#B1B9F9",
+        "AccentPurple": "#D77757",
+        "AccentGreen": "#4EBA65",
+        "AccentYellow": "#FFC107",
+        "AccentRed": "#FF6B80",
+        "AccentYellowDim": "#8B7000",
+        "AccentRedDim": "#7A2936",
+        "DiffAdded": "#225C2B",
+        "DiffRemoved": "#7A2936",
+        "Comment": "#999999",
+        "Gray": "#999999",
+        "GradientColors": [
+          "#D77757",
+          "#EB9F7F"
+        ]
+      }
+    }
+  },
+  "general": {
+    "disableAutoUpdate": true,
+    "disableUpdateNag": true,
+    "outputLanguage": "English"
+  }
+}

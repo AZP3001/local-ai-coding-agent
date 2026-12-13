@@ -1,0 +1,8 @@
+ ✻ Modes (press Shift+Tab inside the agent to switch; shown bottom-left):
+   plan mode          Only reads and makes a plan. Changes nothing, runs nothing.
+   ask permissions    Asks you before EVERY file change and EVERY command.
+   accept edits       Changes files by itself, still asks before running commands.
+   auto mode          (Start mode) A safety check approves harmless stuff by itself
+                      and asks you about anything risky. Like Claude Code.
+   YOLO mode          Does everything with no questions at all. Only for stuff
+                      you don't mind breaking.
